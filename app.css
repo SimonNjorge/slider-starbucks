@@ -1,0 +1,291 @@
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    font-size: 16px;
+    background-color: #4f8b69;
+}
+/* the * sign indicates that this styles
+will be applied to all elements */
+*{
+   box-sizing: border-box; 
+   margin: 0;
+   padding: 0;
+   text-decoration: none;
+   list-style: none;
+}
+
+:root{
+    --w-image: 350px;
+    --border-color: #fff5;
+    /*calculates the aspect ratio for the 
+    2nd space*/
+    --calculate: calc(3/2)
+}
+
+header{
+    display: grid;
+    grid-template-columns: 80px 1fr calc(var(--w-image) * var(--calculate));
+    grid-template-rows: 80px;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header .logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header .logo img{
+    width: 80%;
+}
+
+header nav a{
+    color: #000;
+    font-weight: 400;
+}
+
+header nav ul{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 30px;
+    padding-right: 30px;
+}
+
+header nav{
+    border-left: 1px solid var(--border-color);
+}
+
+.carousel{
+    margin-top: -80px;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.carousel .list{
+    height: 100%;
+    position: relative;
+}
+
+.carousel .list::before{
+    position: absolute;
+    width: var(--w-image);
+    height: 100%;
+    content: '';
+    top: 0;
+    left: calc(100% - calc(var(--w-image) * var(--calculate)));
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.carousel .list::after{
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 400px;
+    height: 300px;
+    background-color: red;
+    border-radius: 20px 50px 110px 230px;
+    content: '';
+    z-index: 10;
+    pointer-events: none;
+    filter: blur(150px);
+    opacity: .6;
+}
+
+.carousel .list .item{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel .list .item .image{
+    width: var(--w-image);
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: calc(100% - calc(var(--w-image) * var(--calculate)));
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    font-weight: 500;
+}
+
+.carousel .list .item .image img{
+    width: 60%;
+}
+
+.carousel .list .item .image figcaption{
+    font-weight: bold;
+    font-size: 1.3em;
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.carousel .list .item .main-content{
+    height: 100%;
+    display: grid;
+    grid-template-columns: calc(100% - calc(var(--w-image) * var(--calculate)));
+}
+
+.carousel .list .item .main-content .content{
+    padding: 110px 20px 20px 80px;
+}
+.content h2{
+    font-size: 3em;
+}
+
+.content .price{
+    font-size: 1.5em;
+    margin: 10px;
+}
+.content .add-to-card{
+    background-color: rgb(63, 186, 63);
+    color: white;
+    padding: 10px 30px;
+    font-size: large;
+    border: none;
+    border-radius: 30px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition:  .5s;
+}
+
+.content .add-to-card:hover{
+    background-color: #409565;
+}
+
+.arrows{
+    position: absolute;
+    bottom: 20px;
+    width: calc(100% - calc(var(--w-image) * var(--calculate)));
+    display: grid;
+    grid-template-columns: repeat(2, 50px);
+    grid-template-rows: 50px;
+    justify-content: end;
+    gap: 10px;
+    z-index: 10;
+}
+
+.arrows button{
+    background-color: transparent;
+    font-size: large;
+    font-weight: bold;
+    color: white;
+    border: 1px solid gray;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.arrows button:hover{
+    background-color: #409565;
+}
+
+.carousel .list .item {
+    display: none;
+}
+
+.carousel .list .item.active,
+.carousel .list .item.other_1,
+.carousel .list .item.other_2{
+    display: block;
+}
+
+.carousel .list .item.active{
+    z-index: 2;
+}
+
+.carousel .list .item.active .main-content{
+    animation: showContent 1s ease-in-out 1 forwards;
+}
+
+@keyframes showContent {
+    from{
+        clip-path: circle(0% at 70% 50%);
+    }
+    to{
+        clip-path: circle(100% at 70% 50%);
+    }
+}
+
+/*to make sure the previously activated item
+is always behind the active item we give  it a lesser z-index*/
+.next .item.other_1{
+    z-index: 1;
+}
+
+.next .item .image img,
+.next .item .image figcaption{
+    animation: effectNext .5s ease-in-out 1 forwards;
+}
+
+@keyframes effectNext{
+    from{
+        transform: translateX(calc(var(--transform-from)));
+    }
+    to{
+        transform: translateX(calc(var(--transform-from) - var(--w-image)));
+    }
+}
+
+.next .item.active .image{
+    --transform-from: var(--w-image)
+}
+
+.next .item.other_1 .image{
+    --transform-from: 0px;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.next .item.other_2 .image{
+    --transform-from: calc(var(--w-image) * 2);
+    z-index: 3;
+}
+
+/*prev effect*/
+.prev .list .item .image img,
+.prev .list .item .image figcaption{
+    animation: effectPrev 1s ease-in-out 1 forwards;
+}
+
+@keyframes effectPrev{
+    from{
+        transform: translateX(var(--transform-from));
+    }
+    to{
+        transform: translateX(calc(var(--transform-from) + var(--w-image)));
+    }
+}
+
+.prev .list .item.other_2 .image{
+    --transform-from: 0px;
+    z-index: 3;
+}
+
+.prev .list .item.other_1 .main-content{
+     opacity: 0;
+}
+
+.prev .list .item.active .image{
+    --transform-from: calc(var(--w-image) * -1);
+    z-index: 3;
+    overflow: hidden;
+}
+
+.prev .list .item.other_1 .image{
+    --transform-from: 0px;
+    z-index: 3;
+    overflow: hidden;
+}
