@@ -32,8 +32,8 @@ next.onclick = () => {
 }
 
 prev.onclick = () => {
-    carousel.classList.remove('next');
-    carousel.classList.add('prev');
+   carousel.classList.remove('next');
+   carousel.classList.add('prev');
     //when prev is clicked, the new active position
     //will be the old active position minus one
     //if there are no smaller positions left, we'll set

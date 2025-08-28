@@ -106,6 +106,10 @@ header nav{
     width: 100%;
     height: 100%;
 }
+/*
+all images are at the same position
+and stacked on top of each other
+*/
 
 .carousel .list .item .image{
     width: var(--w-image);
@@ -195,13 +199,21 @@ header nav{
 .carousel .list .item {
     display: none;
 }
-
+/*
+these three items are stacked on top
+of each other but when the animations
+are applied they take positions accordingly
+*/
 .carousel .list .item.active,
 .carousel .list .item.other_1,
 .carousel .list .item.other_2{
     display: block;
 }
 
+/*
+the active item is usually on 
+top of the other items 
+*/
 .carousel .list .item.active{
     z-index: 2;
 }
@@ -219,8 +231,10 @@ header nav{
     }
 }
 
-/*to make sure the previously activated item
-is always behind the active item we give  it a lesser z-index*/
+/*to make sure the previously 
+activated item
+is always behind the active item 
+we give  it a lesser z-index*/
 .next .item.other_1{
     z-index: 1;
 }
@@ -255,6 +269,7 @@ is always behind the active item we give  it a lesser z-index*/
 }
 
 /*prev effect*/
+
 .prev .list .item .image img,
 .prev .list .item .image figcaption{
     animation: effectPrev 1s ease-in-out 1 forwards;
@@ -262,7 +277,7 @@ is always behind the active item we give  it a lesser z-index*/
 
 @keyframes effectPrev{
     from{
-        transform: translateX(var(--transform-from));
+        transform: translateX(calc(var(--transform-from)));
     }
     to{
         transform: translateX(calc(var(--transform-from) + var(--w-image)));
@@ -273,9 +288,15 @@ is always behind the active item we give  it a lesser z-index*/
     --transform-from: 0px;
     z-index: 3;
 }
-
+/*
 .prev .list .item.other_1 .main-content{
      opacity: 0;
+}
+*/
+
+.prev .list .item.other_1 .image{
+    --transform-from: var(--w-image);
+    z-index: 3;
 }
 
 .prev .list .item.active .image{
@@ -283,9 +304,36 @@ is always behind the active item we give  it a lesser z-index*/
     z-index: 3;
     overflow: hidden;
 }
-
-.prev .list .item.other_1 .image{
-    --transform-from: 0px;
-    z-index: 3;
-    overflow: hidden;
+@media screen and (max-width: 950px){
+    :root{
+        --calculate: 1;
+        --w-image: 250px
+    }
+    .carousel .list .item .main-content .content h2{
+        font-size: 2em;
+    }
+}
+@media screen and (max-width: 600px) {
+    .carousel .list .item .image{
+        width: 100%;
+        left: 0;
+        top: 50px;
+        justify-content: center;
+    }
+    .carousel .list .item .image figcaption{
+        color: white;
+        width: 100%;
+    }
+    .carousel .list .item .main-content .content{
+        display: none;
+    }
+    .carousel .list::before{
+        display: none;
+    }
+    .arrows{
+        bottom: 3%;
+        left: 50%;
+        justify-content: center;
+        grid-template-rows: 18px;
+    }
 }
